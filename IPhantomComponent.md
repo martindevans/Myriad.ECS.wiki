@@ -1,10 +1,7 @@
 Myriad supports "Phantom Components", these are defined by `IPhantomComponent` instead of `IComponent`.
 
 ```csharp
-public interface IPhantomComponent
-    : IComponent
-{
-}
+public interface IPhantomComponent : IComponent;
 ```
 
 When an Entity with any phantom components is destroyed the entity is not actually destroyed, instead it becomes a "phantom". Phantom entities are automatically **excluded** from queries and must be explicitly included with `.Include<Phantom>`.
