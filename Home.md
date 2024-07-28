@@ -16,8 +16,8 @@ public record struct Velocity(Vector2 Value) : IComponent;
 
 There are some special components:
  - [IPhantomComponent](IPhantomComponent)
- - IDisposableComponent
- - IEntityRelationComponent
+ - [IDisposableComponent](IDisposableComponent)
+ - [IEntityRelationComponent](IEntityRelationComponent)
 
 ## Command Buffer
 The only way to make structural changes to the world (creating or destroying entities, adding or removing components) is through a `CommandBuffer`. A `CommandBuffer` allows you to queue multiple commands, the world is only modified when the buffered is executed.
