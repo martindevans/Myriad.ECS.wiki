@@ -15,7 +15,7 @@ public record struct Velocity(Vector2 Value) : IComponent;
 `IComponent` is simply a tag that ensures you cannot accidentally attach something to an entity that you didn't mean to. For example adding a `Vector2` directly, instead of a `Position` or `Velocity` component.
 
 There are some special components:
- - [IPhantomComponent](/IPhantomComponent)
+ - [IPhantomComponent](IPhantomComponent)
  - IDisposableComponent
  - IEntityRelationComponent
 
