@@ -1,0 +1,42 @@
+Myriad.ECS is a high performance Entity Component System (ECS) for C#.
+
+## Benchmarks
+[Doraku ECS Benchmarks](https://github.com/Doraku/Ecs.CSharp.Benchmark)
+[Friflo ECS Benchmarks](https://github.com/martindevans/ECS.CSharp.Benchmark-common-use-cases)
+
+## Components
+Entities are just IDs, associated with a set of components. A component can be any type (managed or unmanaged) that implements IComponent.
+
+```csharp
+public record struct Position(Vector2 Value) : IComponent;
+public record struct Velocity(Vector2 Value) : IComponent;
+```
+
+`IComponent` is simply a tag that ensures you cannot accidentally attach something to an entity that you didn't mean to. For example adding a `Vector2` directly, instead of a `Position` or `Velocity` component.
+
+There are some special components:
+ - IPhantomComponent
+ - IDisposableComponent
+ - IEntityRelationComponent
+
+## Command Buffer
+The only way to make structural changes to the world (creating or destroying entities, adding or removing components) is through a `CommandBuffer`. A `CommandBuffer` allows you to queue multiple commands, the world is only modified when the buffered is executed.
+
+```csharp
+var buffer = new CommandBuffer(world);
+
+// Create an entity. This returns a "buffered entity" object that can be used to resolve the real Entity when it is eventually created
+var bufferedEntity = setup.Create()
+     .Set(new Position(new Vector3(1, 2, 3)))
+     .Set(new Velocity(new Vector3(0, 1, 0)))
+     .Set(new Mass(1));
+
+// Execute the buffer, receive a "resolver"
+using var resolver = buffer.Playback();
+
+// Resolve the buffered entity into a real Entity
+var entity = bufferedEntity.Resolve(resolver);
+```
+
+## Querying
+todo
