@@ -8,7 +8,7 @@ When an Entity with any phantom components is destroyed the entity is not actual
 
 A phantom entity can be destroyed in two ways:
  - Explicitly delete it again.
- - Remove all phantom components.
+ - Remove all components which implement `IPhantomComponent`.
 
 Phantom components can be used as an "event" when an entity is created or destroyed. A common pattern in a stateful system is this:
 
