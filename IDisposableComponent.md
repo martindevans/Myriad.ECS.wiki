@@ -1,4 +1,4 @@
-A disposable component is a component defined with `IDisposableComponent` instead of IComponent.
+A disposable component is a component defined with `IDisposableComponent` instead of `IComponent`.
 
 ```csharp
 public interface IDisposableComponent : IComponent
