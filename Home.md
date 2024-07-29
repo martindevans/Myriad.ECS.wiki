@@ -39,12 +39,16 @@ var entity = bufferedEntity.Resolve(resolver);
 ```
 
 ## Querying
-Myriad.ECS has several different querying systems. These have different trade-offs in usability and performance.
-
-QueryDescription/QueryBuilder
-
-Queries can be filtered based on the components an Entity has. This is done with a [`QueryDescription`](QueryDescription). Filtering like this is very fast, so as much as possible should be encoded into query descriptions. There are 4 types filtering a query can do:
+Queries can be filtered based on the components an Entity has. This is done with a [`QueryDescription`](QueryDescription). There are 4 types filtering a query can do:
  - Include: Entities must include this component.
  - Exclude: Entities must not include this component.
  - At Least One: Entities must contain one or more of the listed components.
  - Exactly One: Entities must contain exactly one of the listed components.
+
+Myriad.ECS has several different querying systems:
+ - [Query (+Parallel version)](Query)
+ - [Chunk Query (+Parallel version)](ChunkQuery]
+ - [Delegate Query](DelegateQuery)
+ - [Enumerable Query](EnumerableQuery)
+ - [SIMD Chunk Query](SimdQuery)
+ - [Map/Reduce Query](MapReduceQuery)
