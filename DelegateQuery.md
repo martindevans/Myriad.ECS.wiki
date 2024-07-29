@@ -14,4 +14,11 @@ The first parameter to `Query` (e.g. `some_data`) is passed as the first paramet
 
 ## Parallelism
 
-There is a 
+There is a parallel mode of delegate queries available, which will execute all entities in parallel.
+
+```csharp
+void DoParallelQuery()
+{
+    world.QueryParallel(static (ref Component1 c1, ref Component2 c2) => { /* whatever */ });
+}
+```
