@@ -20,7 +20,7 @@ There are some special components:
  - [IEntityRelationComponent](IEntityRelationComponent)
 
 ## Command Buffer
-The only way to make structural changes to the world (creating or destroying entities, adding or removing components) is through a `CommandBuffer`. A `CommandBuffer` allows you to queue multiple commands, the world is only modified when the buffered is executed.
+The only way to make structural changes to the world (creating or destroying entities, adding or removing components) is through a [`CommandBuffer`](CommandBuffer). A `CommandBuffer` allows you to queue multiple commands, the world is only modified when the buffered is executed.
 
 ```csharp
 var buffer = new CommandBuffer(world);
