@@ -1,4 +1,4 @@
-Myriad supports "Phantom Components", these are defined by `IPhantomComponent` instead of `IComponent`.
+A phantom component is a component defined with `IPhantomComponent` instead of `IComponent`.
 
 ```csharp
 public interface IPhantomComponent : IComponent;
