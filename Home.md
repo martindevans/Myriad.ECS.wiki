@@ -47,7 +47,7 @@ Queries can be filtered based on the components an Entity has. This is done with
 
 Myriad.ECS has several different querying systems:
  - [Query (+Parallel version)](Query)
- - [Chunk Query (+Parallel version)](ChunkQuery]
+ - [Chunk Query (+Parallel version)](ChunkQuery)
  - [Delegate Query](DelegateQuery)
  - [Enumerable Query](EnumerableQuery)
  - [SIMD Chunk Query](SimdQuery)
