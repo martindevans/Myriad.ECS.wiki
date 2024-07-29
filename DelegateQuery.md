@@ -11,3 +11,7 @@ _world.Query(some_data, static (SomeData some_data, ref Component1 c1, ref Compo
 ```
 
 The first parameter to `Query` (e.g. `some_data`) is passed as the first parameter to the delegate. If you need to pass multiple things you can pass a tuple.
+
+## Parallelism
+
+There is a 
