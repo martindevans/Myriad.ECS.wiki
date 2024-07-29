@@ -1,0 +1,1 @@
+A SIMD query is a type of [ChunkQuery](ChunkQuery)
