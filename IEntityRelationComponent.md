@@ -34,7 +34,7 @@ var buffer = new CommandBuffer(world);
 var a = buffer.Create();
 
 // Create another entity, linked to the new entity
-var b = buffer.Create().Set(new LinkComponent(default(Entity), a));
+var b = buffer.Create().Set(default(LinkComponent), a);
 
 // No need to resolve anything, the `LinkComponent` has been initialised automatically
 buffer.Playback.Dispose();
