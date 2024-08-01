@@ -14,11 +14,10 @@ private struct AddFloats
 }
 ```
 
-It is not always possible to fit all the data perfectly into a set of vectors, for example:
+It is not always possible to fit all the data perfectly into a set of SIMD vectors. For example if the components are `Vector3` (3 floats) and a SIMD vector contains 8 floats then this doesn't fit perfectly. In this example you will receive:
 
- - Component contains `Vector3`
- - re-interpret as `float`
- - There are 7 components, i.e. 21 floats
- - SIMD vector contains 8 floats
+1. `[ X0, Y0, Z0, X1, Y1, Z1, X2, Y2 ], offset = 0, padding = 0`
+2. `[ Z2, X3, Y3, Z3, X4, Y4, Z4, X5 ], offset = 2, padding = 0`
+3. `[ Y5, Z5, 0,  0,  0,  0,  0,  0, ], offset = 1, padding = 6`
 
-In this case you can fill 2 vectors completely (16 floats) and there will be 5 left over. This is where the `offset` and `padding` parameters are used. The final call to `Execute` will pass a vector that has the final data, possibly with some padding. `offset` indicates how far "through" a single component the first parameter is. In the above example it would be 1.
+The final item has 5 padding items at the end, to make up enough items to fill the final SIMD vector.
