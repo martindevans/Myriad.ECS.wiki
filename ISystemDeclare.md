@@ -26,4 +26,4 @@ This is a system group which finds groups of systems that are safe to execute in
 
 ## OrderedParallelSystemGroup
 
-This is a system group which executes systems in paralle, in order. Each system waits for earlier systems which it conflicts with. Assuming your system declarations are correct this is identical to a serial system group executing in order.
+This is a system group which executes systems in parallel, in order. Each system waits for earlier systems which it conflicts with. Assuming your system declarations are correct this is identical to a serial system group executing in order.
