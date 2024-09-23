@@ -26,16 +26,16 @@ The only way to make structural changes to the world (creating or destroying ent
 var buffer = new CommandBuffer(world);
 
 // Create an entity. This returns a "buffered entity" object that can be used to resolve the real Entity when it is eventually created
-var bufferedEntity = setup.Create()
+var bufferedEntity = buffer.Create()
      .Set(new Position(new Vector3(1, 2, 3)))
      .Set(new Velocity(new Vector3(0, 1, 0)))
      .Set(new Mass(1));
 
-// Execute the buffer, receive a "resolver"
+// Execute the buffer, receive a "resolver". You can call `Resolve` on entities until this resolve is disposed.
 using var resolver = buffer.Playback();
 
 // Resolve the buffered entity into a real Entity
-var entity = bufferedEntity.Resolve(resolver);
+var entity = bufferedEntity.Resolve();
 ```
 
 ## Querying
