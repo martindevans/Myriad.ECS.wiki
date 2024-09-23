@@ -2,7 +2,7 @@ Myriad.ECS is a high performance Entity Component System (ECS) for C#.
 
 ## Benchmarks
  - [Doraku ECS Benchmarks](https://github.com/Doraku/Ecs.CSharp.Benchmark)
- - [Friflo ECS Benchmarks](https://github.com/martindevans/ECS.CSharp.Benchmark-common-use-cases)
+ - [Friflo ECS Benchmarks](https://github.com/friflo/ECS.CSharp.Benchmark-common-use-cases)
 
 ## Components
 Entities are just IDs, associated with a set of components. A component can be any type (managed or unmanaged) that implements IComponent.
