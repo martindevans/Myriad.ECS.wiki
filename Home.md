@@ -52,7 +52,7 @@ Myriad.ECS has several different querying systems. All queries run some code aga
  - [Enumerable Query](EnumerableQuery): Returns an enumerable of entities+components.
  - [SIMD Chunk Query](SimdQuery): Converts components into SIMD vectors.
  - [Map/Reduce Query](MapReduceQuery): Map entities to values, and reduce to one singular value.
- - [Paged Query](PagedQuery): Runs the query until a limit is hit, returns a handle allowing the query to be resumed.
+ - [Cursor Query](CursorQuery): Runs the query until a limit is hit, returns a handle allowing the query to be resumed.
  - [Collect Query](CollectQuery): Collect entities which match the query filter into a collection.
 
 ## Systems
