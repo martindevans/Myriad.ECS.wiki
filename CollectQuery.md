@@ -3,7 +3,7 @@ A collect query collects matched entities into a collection, using a "collector"
 For example, to collect into a `Dictionary`:
 
 ```csharp
-// Define an "IQueryCollector" which puts the entity into a list
+// Define an "IQueryCollector" which puts things into a dictionary
 public readonly struct DictionaryCollector<TC>(Dictionary<Entity, TC> Dict)
     : IQueryCollector<TC>
     where TC : IComponent
