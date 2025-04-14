@@ -39,19 +39,21 @@ var entity = bufferedEntity.Resolve();
 ```
 
 ## Querying
-Queries can be filtered based on the components an Entity has. This is done with a [`QueryDescription`](QueryDescription). There are 4 types filtering a query can do:
+Queries can be filtered based on the components an Entity has. This is done with a [`QueryDescription`](QueryDescription). There are 4 types filtering:
  - Include: Entities must include this component.
  - Exclude: Entities must not include this component.
  - At Least One: Entities must contain one or more of the listed components.
  - Exactly One: Entities must contain exactly one of the listed components.
 
-Myriad.ECS has several different querying systems:
- - [Query (+Parallel version)](Query)
- - [Chunk Query (+Parallel version)](ChunkQuery)
- - [Delegate Query](DelegateQuery)
- - [Enumerable Query](EnumerableQuery)
- - [SIMD Chunk Query](SimdQuery)
- - [Map/Reduce Query](MapReduceQuery)
+Myriad.ECS has several different querying systems. All queries run some code against all entities which match a query, but differ in details:
+ - [Query (+Parallel version)](Query): Write query code as a struct.
+ - [Chunk Query (+Parallel version)](ChunkQuery): Returns results as entire chunks of entities, instead of one by one.
+ - [Delegate Query](DelegateQuery): Write query code as a delegate.
+ - [Enumerable Query](EnumerableQuery): Returns an enumerable of entities+components.
+ - [SIMD Chunk Query](SimdQuery): Converts components into SIMD vectors.
+ - [Map/Reduce Query](MapReduceQuery): Map entities to values, and reduce to one singular value.
+ - [Paged Query](PagedQuery): Runs the query until a limit is hit, returns a handle allowing the query to be resumed.
+ - [Collect Query](CollectQuery): Collect entities which match the query filter into a collection.
 
 ## Systems
 
